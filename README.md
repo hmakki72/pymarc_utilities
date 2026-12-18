@@ -1,5 +1,6 @@
 # PyMARC Utilities
 
+Thisis an AI generated file.
 PyMARC Utilities is a Python toolkit for handling MARC bibliographic and authority records. It combines record-file access, field search and replacement, Unicode normalization, linked 880-field swapping, fixed-field interpretation, and CSV export tools in a single repository.
 
 MARC remains a foundational format for library catalogs, archives, authority files, and institutional repositories. Incorrect fields, inconsistent encoding, broken alternate-script links, or lost 001 control numbers can affect discovery and make migrations unreliable. This project helps library and data professionals automate those maintenance tasks consistently while keeping records available for human review.
