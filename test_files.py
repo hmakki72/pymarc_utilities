@@ -1,14 +1,14 @@
 
 
 #PyMARC API documentation https://pymarc.readthedocs.io/en/latest/#api-docs
-
+#Remeber to activate your virtual environment before running this script: source myenv/bin/activate
 
 
 
 import pymarc_utilities
 from pymarc import *
 
-value = 'bibfiles/BooksAll.2014.part41.utf8'
+value = 'bibfiles/marc_small.mrc' #Check the Readme.txt under the folder for the link of open data marc files
 file = pymarc_utilities.File(value)
 print (f"File name is set to: {file.marc_filename}")
 

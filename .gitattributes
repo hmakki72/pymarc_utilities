@@ -1,0 +1,1 @@
+bibfiles/bib_small.mrc filter=lfs diff=lfs merge=lfs -text

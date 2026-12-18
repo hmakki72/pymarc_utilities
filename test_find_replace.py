@@ -1,5 +1,5 @@
 #PyMARC API documentation https://pymarc.readthedocs.io/en/latest/#api-docs
-
+#Remeber to activate your virtual environment before running this script: source myenv/bin/activate
 
 
 import unicodedata
@@ -36,7 +36,7 @@ Test a control field that does not exist: sample_field = Field(tag='009')
 findit = pymarc_utilities.FIND_AND_REPLACE
 
 #input_marcfile='authfiles/FAST.mrc' #Authority file
-input_marcfile='bibfiles/BooksAll.2014.part41.utf8' #Bib file
+input_marcfile='bibfiles/bib_small.mrc' #Check the Readme.txt under the folder for the link of open data marc files
 
 
 #The following boolean vars decide what function to run on this page

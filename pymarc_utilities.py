@@ -1,8 +1,11 @@
 #PyMARC API documentation https://pymarc.readthedocs.io/en/latest/#api-docs
+#Remeber to activate your virtual environment before running this script: source myenv/bin/activate
 
 import re
 import codecs
 import os
+import unicodedata
+from typing import Dict, List, Optional
 from pymarc import *
 
 class ENCODING:
@@ -275,7 +278,7 @@ class File :
         return self._records_count    
     @records_count.setter
     def records_count(self, value: int) -> None:
-        if is_file_found(value) :
+        if self.is_file_found(value) :
            self._records_count =value
     
     #Functions
@@ -287,23 +290,35 @@ class File :
             for record in reader:
                 recnum += 1 #record count
             self._records_count = recnum
+            return recnum
      
     def is_file_found(self, value: str) -> bool:
        if os.path.exists(value):
             return (True)
        else:
             # Printing a message if the file does not exist
-           raise BadLeaderValue(f"File {value} not found.")
+           raise ValueError(f"File {value} not found.")
 
     def get_records(self, start: int, end: int) :
-        '''
-        start value must not be negative
-        end value must not be bigger than records_count
-        '''
+        '''Return a subset of records from the MARC file, starting at 1-based *start* and ending at *end* (inclusive).'''
+        
+        '''start value must not be negative'''
+        '''end value must not be bigger than records_count'''
+        if not isinstance(start, int) or not isinstance(end, int):
+            raise TypeError("start and end must be integers")
+        if start < 1:
+            raise ValueError("start must be greater than or equal to 1")
+        if end < 0:
+            raise ValueError("end must not be negative")
+        if end == 0:
+            return []
+        
+        #Open MaRC file and read records
         with open(self._marc_filename, 'rb') as fh:
             recnum = 0
             records = [] 
             reader = MARCReader(fh)
+            #Loop through records and extract the required records
             for record in reader:
                 recnum += 1 #record count
                 if recnum >= start and recnum <= end:
@@ -312,7 +327,38 @@ class File :
                 if recnum == end:
                    break
         return (records)
-                
-                   
+
+    def get_records_start_count(self, start: int, rec_count: int):
+        """Return up to *rec_count* records, starting at 1-based *start*."""
+        if not isinstance(start, int) or not isinstance(rec_count, int):
+            raise TypeError("start and rec_count must be integers")
+        if start < 1:
+            raise ValueError("start must be greater than or equal to 1")
+        if rec_count < 0:
+            raise ValueError("rec_count must not be negative")
+        if rec_count == 0:
+            return []
+
+        records = []
+        #Open MARC file and read records
+        try:
+            fh = open(self._marc_filename, 'rb')
+        except OSError as exc:
+            raise OSError(
+                f"Unable to open MARC file {self._marc_filename!r}: {exc}"
+            ) from exc
+
+        with fh:
+            reader = MARCReader(fh)
+            #Loop through records and extract the required records
+            for recnum, record in enumerate(reader, start):
+                if record is not None and recnum >= start:
+                    records.append(record)
+                    if len(records) == rec_count:
+                        break
+
+        return records
+
+                       
                 
             
